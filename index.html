@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Dipti ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(-45deg, #ff416c, #ff4b2b, #ff6a88, #ff99ac);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .card {
+            background: rgba(0,0,0,0.6);
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 0 30px rgba(255,0,0,0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 40px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px red; }
+            to { text-shadow: 0 0 20px #fff, 0 0 40px red; }
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+    <h1>🎉 Happy Birthday Dipti 🎉</h1>
+    <p>Wish you many many happy returns of the day Dipti ❤️✨</p>
+    <p><b>— Sunil</b></p>
+</div>
+
+<script>
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function random(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    class Firework {
+        constructor() {
+            this.x = random(0, canvas.width);
+            this.y = random(0, canvas.height / 2);
+            this.radius = random(2, 4);
+            this.color = `hsl(${random(0, 360)}, 100%, 60%)`;
+            this.life = 100;
+        }
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+
+        update() {
+            this.life--;
+        }
+    }
+
+    let fireworks = [];
+
+    function animate() {
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (Math.random() < 0.05) {
+            fireworks.push(new Firework());
+        }
+
+        fireworks.forEach((fw, index) => {
+            fw.draw();
+            fw.update();
+            if (fw.life <= 0) fireworks.splice(index, 1);
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
